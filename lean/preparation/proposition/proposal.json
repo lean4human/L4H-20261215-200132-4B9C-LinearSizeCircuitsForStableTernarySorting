@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$ O(n) $-size circuits",
+      "id": "size",
+      "lean_fragment": "gs.length ≤ c * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ \\{0,1,2\\}^* $",
+      "id": "alphabet",
+      "lean_fragment": "∀ x : List (Fin 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ f(\\lambda) = \\lambda $",
+      "id": "empty",
+      "lean_fragment": "| [] => []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ f(0x) = 0f(x) $, $ f(1x) = 1f(x) $",
+      "id": "keep",
+      "lean_fragment": "else a :: stable474 x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ f(2x) = f(x)2 $",
+      "id": "last",
+      "lean_fragment": "if a = 2 then stable474 x ++ [2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "compute the function $ f $",
+      "id": "all",
+      "lean_fragment": "small474 (fun _ => True) stable474",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02e7e7755baef65b2f729a5089cbd924d25031f4",
+  "reading": {
+    "en": {
+      "contribution": "A solution would determine the cost of preserving the relative order of the two retained symbols at the scale of linear size.",
+      "credit": "Kenneth W. Regan posed the stable sorting question in his essay on information flow and on Open Problem Garden.",
+      "motivation": "A left to right scan can gather the retained symbols. Can fixed wiring do the same job with linear size?",
+      "statement": "Does there exist a constant $c$ such that for every $n\\ge 0$ a circuit with at most $cn$ gates computes $f$ on every word of length $n$ over $\\{0,1,2\\}$? For the empty word $f(\\lambda)=\\lambda$. For each suffix $x$, set $f(0x)=0f(x)$, $f(1x)=1f(x)$ and $f(2x)=f(x)2$.",
+      "title": "Linear size circuits for stable ternary sorting"
+    },
+    "zh": {
+      "contribution": "这个问题考察保留两种符号的相对次序能否只用线性数量的门。",
+      "credit": "Kenneth W. Regan 在讨论信息流的文章和 Open Problem Garden 上提出了这个稳定排序问题。",
+      "motivation": "依次扫描即可收集要保留的符号。固定连线的电路能否用线性规模完成同一任务？",
+      "statement": "是否存在常数 $c$，使每个长度 $n\\ge 0$ 都有一个至多含 $cn$ 个门的电路，对所有长度为 $n$ 的三元串计算 $f$？空串满足 $f(\\lambda)=\\lambda$。任给后缀 $x$，规定 $f(0x)=0f(x)$、$f(1x)=1f(x)$、$f(2x)=f(x)2$。",
+      "title": "三元串稳定排序的线性规模电路"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-200132-4B9C-LinearSizeCircuitsForStableTernarySorting",
+  "review_scope": {
+    "boundary_cases": "Empty words use no gates. A word without twos or with only twos is unchanged.",
+    "correspondence": {
+      "conclusion": "The proposition asserts existence. Its negation gives a negative answer to the original question.",
+      "correspondence": "A finite list of binary trit tables with wire numbers is an acyclic circuit in topological order. Every missing reference can be replaced by the same constant zero. This is equivalent for linear size to a complete bounded fan-in Boolean basis. Encode a trit by two bits and implement each fixed table by a constant number of gates. Conversely use trit gates on the Boolean subalphabet with constant cost per symbol for encoding and decoding. Inputs and outputs cost at most linear overhead. At zero length use empty lists.",
+      "definitions": "The recursion prepends either retained symbol and appends a two. Gate evaluation appends one trit per operation.",
+      "hypotheses": "The input predicate is always true. Replacing an eventual bound by a larger constant covers finitely many positive lengths since every finite table is realizable.",
+      "reviewer": "site-review-MlFih_8uizqF_V9iNzR7lO7HX3WjtI7jWt0TCyTFxsk",
+      "scope": "One fixed size constant works simultaneously for all lengths. No uniform generation or depth restriction is imposed.",
+      "source_statement": "Does there exist a constant $c$ such that for every $n\\ge 0$ a circuit with at most $cn$ gates computes $f$ on every word of length $n$ over $\\{0,1,2\\}$? For the empty word $f(\\lambda)=\\lambda$. For each suffix $x$, set $f(0x)=0f(x)$, $f(1x)=1f(x)$ and $f(2x)=f(x)2$."
+    },
+    "dependencies": "Natural numbers, lists over the three symbols, and evaluation of a finite sequence of gates.",
+    "domains": "All finite words over three symbols and general circuits chosen for each length.",
+    "nonvacuity": "The word 120 becomes 102. Total sorting would give 012.",
+    "preparer": "site-publication-02e7e7755baef65b2f729a5089cbd924d25031f4",
+    "reviewer": "site-review-MlFih_8uizqF_V9iNzR7lO7HX3WjtI7jWt0TCyTFxsk",
+    "source_sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc",
+    "target_digest": "646a15be0e286bec64122ff823e5fe16f4710df3c988e50f53d458903869f273"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenneth W. Regan"
+    ],
+    "locator": "Open Problem Garden, node 474, Problem, recursive definition and circuit question",
+    "path": "README.md",
+    "prior_credit": "Kenneth W. Regan posed the stable sorting question in his essay on information flow and on Open Problem Garden.",
+    "revision": "02e7e7755baef65b2f729a5089cbd924d25031f4",
+    "sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc"
+  },
+  "source_digest": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc",
+  "sources": {
+    "README.md": {
+      "sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\n\ndef run474 (gs : List ((Fin 3 → Fin 3 → Fin 3) × ℕ × ℕ)) (out : List ℕ)\n    (x : List (Fin 3)) : List (Fin 3) :=\n  let v := gs.foldl (fun w g =>\n    w ++ [g.1 (w.getD g.2.1 0) (w.getD g.2.2 0)]) x\n  out.map (fun j => v.getD j 0)\n\ndef small474 (P : List (Fin 3) → Prop) (f : List (Fin 3) → List (Fin 3)) : Prop :=\n  ∃ c : ℕ, ∀ n : ℕ, ∃ (gs : List ((Fin 3 → Fin 3 → Fin 3) × ℕ × ℕ)) (out : List ℕ),\n    gs.length ≤ c * n ∧ out.length = n ∧\n    ∀ x : List (Fin 3), x.length = n → P x → run474 gs out x = f x\n\ndef stable474 : List (Fin 3) → List (Fin 3)\n  | [] => []\n  | a :: x => if a = 2 then stable474 x ++ [2] else a :: stable474 x\n\ndef wishpool_target_prop : Prop :=\n  small474 (fun _ => True) stable474\n",
+    "state": "preparing",
+    "target_digest": "646a15be0e286bec64122ff823e5fe16f4710df3c988e50f53d458903869f273"
+  },
+  "target_id": "proposition"
+}
