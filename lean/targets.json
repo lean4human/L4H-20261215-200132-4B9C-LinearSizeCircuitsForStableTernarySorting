@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "646a15be0e286bec64122ff823e5fe16f4710df3c988e50f53d458903869f273",
-      "source": {
-        "revision": "02e7e7755baef65b2f729a5089cbd924d25031f4",
-        "path": "README.md",
-        "sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc",
-        "authors": [
-          "Kenneth W. Regan"
-        ],
-        "locator": "Open Problem Garden, node 474, Problem, recursive definition and circuit question",
-        "prior_credit": "Kenneth W. Regan posed the stable sorting question in his essay on information flow and on Open Problem Garden."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a constant $c$ such that for every $n\\ge 0$ a circuit with at most $cn$ gates computes $f$ on every word of length $n$ over $\\{0,1,2\\}$? For the empty word $f(\\lambda)=\\lambda$. For each suffix $x$, set $f(0x)=0f(x)$, $f(1x)=1f(x)$ and $f(2x)=f(x)2$.",
@@ -35,7 +23,43 @@
           "title": "三元串稳定排序的线性规模电路",
           "value": "这个问题考察保留两种符号的相对次序能否只用线性数量的门。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty words use no gates. A word without twos or with only twos is unchanged.",
+        "correspondence": {
+          "conclusion": "The proposition asserts existence. Its negation gives a negative answer to the original question.",
+          "correspondence": "A finite list of binary trit tables with wire numbers is an acyclic circuit in topological order. Every missing reference can be replaced by the same constant zero. This is equivalent for linear size to a complete bounded fan-in Boolean basis. Encode a trit by two bits and implement each fixed table by a constant number of gates. Conversely use trit gates on the Boolean subalphabet with constant cost per symbol for encoding and decoding. Inputs and outputs cost at most linear overhead. At zero length use empty lists.",
+          "definitions": "The recursion prepends either retained symbol and appends a two. Gate evaluation appends one trit per operation.",
+          "hypotheses": "The input predicate is always true. Replacing an eventual bound by a larger constant covers finitely many positive lengths since every finite table is realizable.",
+          "reviewer": "site-review-MlFih_8uizqF_V9iNzR7lO7HX3WjtI7jWt0TCyTFxsk",
+          "scope": "One fixed size constant works simultaneously for all lengths. No uniform generation or depth restriction is imposed.",
+          "source_statement": "Does there exist a constant $c$ such that for every $n\\ge 0$ a circuit with at most $cn$ gates computes $f$ on every word of length $n$ over $\\{0,1,2\\}$? For the empty word $f(\\lambda)=\\lambda$. For each suffix $x$, set $f(0x)=0f(x)$, $f(1x)=1f(x)$ and $f(2x)=f(x)2$."
+        },
+        "dependencies": "Natural numbers, lists over the three symbols, and evaluation of a finite sequence of gates.",
+        "domains": "All finite words over three symbols and general circuits chosen for each length.",
+        "evidence": {
+          "audit_sha256": "e60d46dfb484dfea992ffd4631a69e77b22a8313a66e642622082b4e1a18af3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d226ea0113af964bb8188f4f25b5760f947401232b4b0ae16fac5c5c841ccfba"
+        },
+        "nonvacuity": "The word 120 becomes 102. Total sorting would give 012.",
+        "preparer": "site-publication-02e7e7755baef65b2f729a5089cbd924d25031f4",
+        "reviewer": "site-review-MlFih_8uizqF_V9iNzR7lO7HX3WjtI7jWt0TCyTFxsk",
+        "source_sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc",
+        "target_digest": "646a15be0e286bec64122ff823e5fe16f4710df3c988e50f53d458903869f273"
+      },
+      "source": {
+        "authors": [
+          "Kenneth W. Regan"
+        ],
+        "locator": "Open Problem Garden, node 474, Problem, recursive definition and circuit question",
+        "path": "README.md",
+        "prior_credit": "Kenneth W. Regan posed the stable sorting question in his essay on information flow and on Open Problem Garden.",
+        "revision": "02e7e7755baef65b2f729a5089cbd924d25031f4",
+        "sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc"
+      },
+      "state": "ready",
+      "target_digest": "646a15be0e286bec64122ff823e5fe16f4710df3c988e50f53d458903869f273"
     }
   }
 }
