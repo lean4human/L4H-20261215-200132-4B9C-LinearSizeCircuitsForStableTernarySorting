@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "长度零强迫零门零输出，正长度能吸收固定开销。",
+      "clause": "size",
+      "conclusion": "乘以长度的常数界不随同长输入的符号排列而变。",
+      "definitions": "折叠门表逐个追加三元值，规模等于追加的门数。",
+      "dependencies": "固定三元真值表用有限布尔门实现，反向两位编码亦为常数倍。",
+      "hypotheses": "电路可复用旧线，每个门至多读取两个已有值。",
+      "nonvacuity": "每个正长度都有常值输入和混合可能，空电路也可接线。",
+      "quantifiers": "一个自然数常数同时约束全部长度，每个长度各选一个电路。",
+      "scope_and_credit": "原题讨论一般电路，不能套用只限比较器的下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长为一的三种单字词均应保留自身不变。",
+      "clause": "alphabet",
+      "conclusion": "输出列表要逐位等于递归排序的完整结果。",
+      "definitions": "三元有限型恰有零、一和二三个可能取值。",
+      "dependencies": "折叠初态就是原列表，后加的线不改变先前输入。",
+      "hypotheses": "输入列表长度必须与建电路时选的长度严格相等。",
+      "nonvacuity": "对每个自然数长度都可取由零构成的输入。",
+      "quantifiers": "固定长度后，全称量词遍历该长度的全部有限三元词。",
+      "scope_and_credit": "原题问三元字母表，二元子域无法测试稳定次序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度为零时输出索引表也只能是空列表。",
+      "clause": "empty",
+      "conclusion": "等式要求输出恰为空，不能添加填充符号。",
+      "definitions": "递归的第一分支将空列表直接映到空列表。",
+      "dependencies": "空表映射为空使无门电路能够满足这一基例。",
+      "hypotheses": "空词也满足恒真的输入谓词，无额外非空要求。",
+      "nonvacuity": "零长输入有唯一见证，因而有实际检验对象。",
+      "quantifiers": "空列表没有元素参数，基例作为全长条件的一例。",
+      "scope_and_credit": "原题递归的起点与其余三个分支共同确定函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "尾串空时输出原单字，首一尾零时不能交换两位。",
+      "clause": "keep",
+      "conclusion": "首符号接到递归结果之前，保留跨位置的相对顺序。",
+      "definitions": "三元型中不等于二的两个值正好覆盖这两种情形。",
+      "dependencies": "列表头插和尾部递归合起来保留全部非二符号。",
+      "hypotheses": "尾串可含任意多个二，保留规则不要求尾串已排序。",
+      "nonvacuity": "输入一二零要求一零二，排除了按全序重新排列。",
+      "quantifiers": "首位取零或一时，对后续任意有限串使用同一规则。",
+      "scope_and_credit": "原文两条保首规则在这里合并，保留同一稳定性要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全二输入递归后仍为同长全二串，空尾亦成立。",
+      "clause": "last",
+      "conclusion": "每遇一个二都向末尾追加一次，二的总数不变。",
+      "definitions": "追加单元素列表使该二处于所有保留字符之后。",
+      "dependencies": "列表拼接在尾串结果之后执行，不改变先前的相对次序。",
+      "hypotheses": "条件只检测首位，允许尾部也含有其他的二。",
+      "nonvacuity": "二零输入必须变为零二，恒等布线不满足此要求。",
+      "quantifiers": "首位是二时，对任意长度和内容的尾串递归处理。",
+      "scope_and_credit": "来自递归最后一式，未额外要求为相同的二保留标识。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇数长度和二出现任意次数都在计算范围内。",
+      "clause": "all",
+      "conclusion": "完整输出等于稳定函数，不能只返回被保留的子串。",
+      "definitions": "恒真谓词取消输入内容的限制，保留长度相等条件。",
+      "dependencies": "输出表逐位读取最终线表，无效引用统一得到常数零。",
+      "hypotheses": "没有平衡性或长度为二的幂的额外前提。",
+      "nonvacuity": "长度三的一零二区分稳定规则和全序规则。",
+      "quantifiers": "每个长度选定输出线后才全称量化输入词。",
+      "scope_and_credit": "全域电路存在性是正文的问题，未将已知归约当成答案。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d226ea0113af964bb8188f4f25b5760f947401232b4b0ae16fac5c5c841ccfba",
+  "repository": "lean4human/L4H-20261215-200132-4B9C-LinearSizeCircuitsForStableTernarySorting",
+  "reviewer_operation": "site-review-MlFih_8uizqF_V9iNzR7lO7HX3WjtI7jWt0TCyTFxsk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原问题从空串和三种首符号确定全部有限词上的函数。先选统一常数，再按长度选有序门表和输出表，最后逐词检验。固定字母表保证布尔编码和二输入三元门可以常数倍互相模拟。空串可直接用空表。",
+  "source_digest": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc",
+  "target_id": "proposition"
+}
