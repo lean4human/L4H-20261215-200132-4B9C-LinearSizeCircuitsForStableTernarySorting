@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-200132-4B9C-LinearSizeCircuitsForStableTernarySorting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "646a15be0e286bec64122ff823e5fe16f4710df3c988e50f53d458903869f273",
+      "source": {
+        "revision": "02e7e7755baef65b2f729a5089cbd924d25031f4",
+        "path": "README.md",
+        "sha256": "54d8623bfe273d804ea4ae4aaf9093202bc7eff026264b556427a4ad4d8bc5cc",
+        "authors": [
+          "Kenneth W. Regan"
+        ],
+        "locator": "Open Problem Garden, node 474, Problem, recursive definition and circuit question",
+        "prior_credit": "Kenneth W. Regan posed the stable sorting question in his essay on information flow and on Open Problem Garden."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a constant $c$ such that for every $n\\ge 0$ a circuit with at most $cn$ gates computes $f$ on every word of length $n$ over $\\{0,1,2\\}$? For the empty word $f(\\lambda)=\\lambda$. For each suffix $x$, set $f(0x)=0f(x)$, $f(1x)=1f(x)$ and $f(2x)=f(x)2$.",
+          "title": "Linear size circuits for stable ternary sorting",
+          "value": "A solution would determine the cost of preserving the relative order of the two retained symbols at the scale of linear size."
+        },
+        "zh": {
+          "statement": "是否存在常数 $c$，使每个长度 $n\\ge 0$ 都有一个至多含 $cn$ 个门的电路，对所有长度为 $n$ 的三元串计算 $f$？空串满足 $f(\\lambda)=\\lambda$。任给后缀 $x$，规定 $f(0x)=0f(x)$、$f(1x)=1f(x)$、$f(2x)=f(x)2$。",
+          "title": "三元串稳定排序的线性规模电路",
+          "value": "这个问题考察保留两种符号的相对次序能否只用线性数量的门。"
+        }
+      }
+    }
+  }
 }
